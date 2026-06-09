@@ -1,0 +1,20 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment inside the recipe_book directory
+recipe_book/Include/
+recipe_book/Lib/
+recipe_book/Scripts/
+recipe_book/pyvenv.cfg
+
+# Django / Python editor files
+*.log
+*.pot
+*.pyc
+*.pyo
+*.pyd
+
+# IDE files
+.vscode/

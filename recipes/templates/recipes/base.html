@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}The Recipe Book{% endblock %}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #fdf8f2;
+            color: #2d2416;
+            min-height: 100vh;
+        }
+
+        /* ── Navigation ── */
+        nav {
+            background-color: #2d2416;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .nav-logo {
+            color: #f5c842;
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-logo span {
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #e8d5b5;
+            text-decoration: none;
+            font-family: 'Arial', sans-serif;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #f5c842;
+        }
+
+        /* ── Main content ── */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+        }
+
+        /* ── Footer ── */
+        footer {
+            background-color: #2d2416;
+            color: #a08060;
+            text-align: center;
+            padding: 1.5rem;
+            font-family: 'Arial', sans-serif;
+            font-size: 0.85rem;
+            margin-top: 4rem;
+        }
+
+        /* ── Utilities ── */
+        .btn {
+            display: inline-block;
+            padding: 0.65rem 1.4rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-family: 'Arial', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background-color 0.2s, transform 0.1s;
+            cursor: pointer;
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-primary {
+            background-color: #c0392b;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: #a93226;
+        }
+
+        .btn-outline {
+            border: 2px solid #2d2416;
+            color: #2d2416;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: #2d2416;
+            color: #fdf8f2;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            font-family: 'Arial', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+
+        .badge-category {
+            background-color: #f5c842;
+            color: #2d2416;
+        }
+
+        .badge-easy   { background-color: #d5f5e3; color: #1e8449; }
+        .badge-medium { background-color: #fdebd0; color: #ca6f1e; }
+        .badge-hard   { background-color: #fde8e8; color: #c0392b; }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<nav>
+    <a href="{% url 'recipes:home' %}" class="nav-logo"><span>📖</span> The Recipe Book</a>
+    <ul class="nav-links">
+        <li><a href="{% url 'recipes:home' %}">Home</a></li>
+        <li><a href="{% url 'recipes:recipe_list' %}">All Recipes</a></li>
+    </ul>
+</nav>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    <p>🍴 The Recipe Book &mdash; A Django Mini-Project</p>
+</footer>
+
+</body>
+</html>

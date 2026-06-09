@@ -1,0 +1,239 @@
+{% extends "recipes/base.html" %}
+
+{% block title %}{{ recipe.name }} — The Recipe Book{% endblock %}
+
+{% block extra_css %}
+<style>
+    .back-link {
+        font-family: 'Arial', sans-serif;
+        font-size: 0.9rem;
+        color: #7a6555;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        margin-bottom: 1.5rem;
+        transition: color 0.2s;
+    }
+    .back-link:hover { color: #2d2416; }
+
+    .recipe-hero {
+        background: linear-gradient(135deg, #2d2416, #5a3e28);
+        border-radius: 12px;
+        padding: 2.5rem 3rem;
+        display: flex;
+        align-items: center;
+        gap: 2.5rem;
+        margin-bottom: 2.5rem;
+        color: #fdf8f2;
+    }
+
+    .recipe-hero-emoji {
+        font-size: 5rem;
+        flex-shrink: 0;
+    }
+
+    .recipe-hero h1 {
+        font-size: 2rem;
+        color: #f5c842;
+        margin-bottom: 0.75rem;
+        line-height: 1.25;
+    }
+
+    .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        font-family: 'Arial', sans-serif;
+        font-size: 0.88rem;
+        color: #e8d5b5;
+    }
+
+    .hero-meta span { margin-right: 0.5rem; }
+
+    .hero-desc {
+        font-size: 1rem;
+        color: #e8d5b5;
+        line-height: 1.65;
+        max-width: 600px;
+    }
+
+    .recipe-body {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 2rem;
+        align-items: start;
+    }
+
+    .ingredients-card {
+        background: #fff;
+        border-radius: 10px;
+        padding: 1.5rem;
+        border: 1px solid #ede8df;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        position: sticky;
+        top: 80px;
+    }
+
+    .ingredients-card h2 {
+        font-size: 1.15rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #f5c842;
+        color: #2d2416;
+    }
+
+    .ingredients-card ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .ingredients-card li {
+        font-family: 'Arial', sans-serif;
+        font-size: 0.9rem;
+        color: #4a3520;
+        padding: 0.45rem 0;
+        border-bottom: 1px solid #f5ede0;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+        line-height: 1.4;
+    }
+
+    .ingredients-card li:last-child { border-bottom: none; }
+
+    .ingredients-card li::before {
+        content: '•';
+        color: #c0392b;
+        flex-shrink: 0;
+        margin-top: 1px;
+    }
+
+    .serves-note {
+        font-family: 'Arial', sans-serif;
+        font-size: 0.8rem;
+        color: #8a7060;
+        margin-top: 1rem;
+        text-align: center;
+    }
+
+    .steps-section h2 {
+        font-size: 1.3rem;
+        margin-bottom: 1.25rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #ede8df;
+        color: #2d2416;
+    }
+
+    .step {
+        display: flex;
+        gap: 1.2rem;
+        margin-bottom: 1.25rem;
+        align-items: flex-start;
+    }
+
+    .step-number {
+        background-color: #c0392b;
+        color: #fff;
+        font-family: 'Arial', sans-serif;
+        font-weight: bold;
+        font-size: 0.9rem;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    .step-text {
+        font-family: 'Arial', sans-serif;
+        font-size: 0.93rem;
+        color: #3a2d20;
+        line-height: 1.7;
+        padding-top: 5px;
+    }
+
+    .tip-box {
+        background: #fff8ee;
+        border-left: 4px solid #f5c842;
+        border-radius: 0 8px 8px 0;
+        padding: 1.1rem 1.4rem;
+        margin-top: 2rem;
+        font-family: 'Arial', sans-serif;
+        font-size: 0.9rem;
+        color: #4a3520;
+        line-height: 1.6;
+    }
+
+    .tip-box strong { color: #2d2416; }
+
+    @media (max-width: 700px) {
+        .recipe-hero { flex-direction: column; gap: 1rem; padding: 1.5rem; }
+        .recipe-body { grid-template-columns: 1fr; }
+        .ingredients-card { position: static; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'recipes:recipe_list' %}" class="back-link">← Back to All Recipes</a>
+
+<!-- Hero banner -->
+<div class="recipe-hero">
+    <div class="recipe-hero-emoji">{{ recipe.emoji }}</div>
+    <div>
+        <h1>{{ recipe.name }}</h1>
+        <div class="hero-meta">
+            <span class="badge badge-category">{{ recipe.category }}</span>
+            {% if recipe.difficulty == "Easy" %}
+                <span class="badge badge-easy">Easy</span>
+            {% elif recipe.difficulty == "Medium" %}
+                <span class="badge badge-medium">Medium</span>
+            {% else %}
+                <span class="badge badge-hard">Hard</span>
+            {% endif %}
+            <span>⏱ {{ recipe.time }}</span>
+            <span>🍽 Serves {{ recipe.servings }}</span>
+        </div>
+        <p class="hero-desc">{{ recipe.description }}</p>
+    </div>
+</div>
+
+<!-- Ingredients + Steps -->
+<div class="recipe-body">
+
+    <!-- Ingredients -->
+    <aside class="ingredients-card">
+        <h2>🛒 Ingredients</h2>
+        <ul>
+            {% for ingredient in recipe.ingredients %}
+            <li>{{ ingredient }}</li>
+            {% endfor %}
+        </ul>
+        <p class="serves-note">Quantities for {{ recipe.servings }} servings</p>
+    </aside>
+
+    <!-- Steps -->
+    <section class="steps-section">
+        <h2>👨‍🍳 Method</h2>
+
+        {% for step in recipe.steps %}
+        <div class="step">
+            <div class="step-number">{{ forloop.counter }}</div>
+            <p class="step-text">{{ step }}</p>
+        </div>
+        {% endfor %}
+
+        <div class="tip-box">
+            <strong>💡 Chef's Tip:</strong> {{ recipe.tip }}
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}
